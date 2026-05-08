@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Unit 9 - The Universe's Mysteries</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Cairo:wght@400;600;700;900&display=swap');
+         :root {
+            --matrix-green: #00ff41;
+            --matrix-dark: #003b00;
+            --matrix-mid: #00aa2a;
+            --matrix-glow: #00ff4180;
+            --bg-dark: #000d00;
+            --blue-matrix: #001a33;
+            --blue-glow: #0066ff;
+            --blue-mid: #0044cc;
+            --blue-bright: #00aaff;
+            --panel-bg: rgba(0, 10, 30, 0.85);
+            --border: rgba(0, 100, 255, 0.4);
+            --text-main: #e0f7ff;
+            --text-dim: #7ab8d4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg-dark);
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* ===== MATRIX RAIN CANVAS ===== */
+        
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.18;
+        }
+        /* ===== LAYOUT ===== */
+        
+        .app {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+        /* ===== HEADER ===== */
+        
+        header {
+            text-align: center;
+            padding: 20px 10px 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+        
+        header .unit-badge {
+            display: inline-block;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            color: var(--blue-bright);
+            background: rgba(0, 100, 255, 0.12);
+            border: 1px solid var(--blue-glow);
+            border-radius: 4px;
+            padding: 3px 12px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        header h1 {
+            font-size: clamp(22px, 5vw, 34px);
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 20px var(--blue-glow), 0 0 40px rgba(0, 100, 255, 0.3);
+            line-height: 1.2;
+        }
+        
+        header h1 span {
+            color: var(--blue-bright);
+        }
+        
+        header p {
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+        /* ===== CONTROLS ===== */
+        
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            backdrop-filter: blur(8px);
+        }
+        
+        .controls label {
+            font-size: 13px;
+            color: var(--blue-bright);
+            font-weight: 700;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        
+        .speed-btns {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .speed-btn {
+            background: rgba(0, 50, 120, 0.4);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        
+        .speed-btn:hover {
+            background: rgba(0, 100, 255, 0.3);
+            color: #fff;
+            border-color: var(--blue-bright);
+            box-shadow: 0 0 10px rgba(0, 150, 255, 0.3);
+        }
+        
+        .speed-btn.active {
+            background: linear-gradient(135deg, #003399, #0066ff);
+            color: #fff;
+            border-color: var(--blue-bright);
+            box-shadow: 0 0 16px rgba(0, 100, 255, 0.5);
+        }
+        /* ===== SECTION TABS ===== */
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            background: rgba(0, 20, 50, 0.6);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        
+        .tab-btn:hover {
+            color: #fff;
+            border-color: var(--blue-bright);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(0, 50, 150, 0.8), rgba(0, 100, 200, 0.6));
+            color: #fff;
+            border-color: var(--blue-bright);
+            box-shadow: 0 0 14px rgba(0, 130, 255, 0.35);
+        }
+        /* ===== SEARCH ===== */
+        
+        .search-box {
+            margin-bottom: 16px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            background: rgba(0, 15, 40, 0.8);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+            font-size: 15px;
+            padding: 11px 44px 11px 16px;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--blue-bright);
+            box-shadow: 0 0 12px rgba(0, 170, 255, 0.2);
+        }
+        
+        .search-box input::placeholder {
+            color: var(--text-dim);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            font-size: 18px;
+            pointer-events: none;
+        }
+        /* ===== WORDS GRID ===== */
+        
+        .section-panel {
+            display: none;
+        }
+        
+        .section-panel.active {
+            display: block;
+        }
+        
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 10px;
+        }
+        /* ===== WORD CARD ===== */
+        
+        .word-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            backdrop-filter: blur(6px);
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .word-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 100, 255, 0.07), transparent);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .word-card:hover::before,
+        .word-card:active::before {
+            opacity: 1;
+        }
+        
+        .word-card:hover {
+            border-color: var(--blue-bright);
+            box-shadow: 0 0 18px rgba(0, 130, 255, 0.3), inset 0 0 20px rgba(0, 80, 200, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        .word-card.speaking {
+            border-color: var(--blue-bright);
+            box-shadow: 0 0 30px rgba(0, 170, 255, 0.6), 0 0 60px rgba(0, 100, 255, 0.2);
+            animation: pulse-card 0.6s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse-card {
+            from {
+                box-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
+            }
+            to {
+                box-shadow: 0 0 40px rgba(0, 170, 255, 0.9), 0 0 80px rgba(0, 100, 255, 0.3);
+            }
+        }
+        
+        .word-english {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        
+        .word-type {
+            font-size: 10px;
+            color: var(--blue-bright);
+            background: rgba(0, 100, 255, 0.15);
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-family: 'Share Tech Mono', monospace;
+            letter-spacing: 0.5px;
+        }
+        
+        .word-arabic {
+            font-size: 14px;
+            color: var(--text-dim);
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .word-def {
+            margin-top: 5px;
+            font-size: 12px;
+            color: rgba(150, 200, 230, 0.6);
+            line-height: 1.5;
+            font-style: italic;
+        }
+        
+        .speak-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: var(--blue-mid);
+            transition: color 0.2s;
+            pointer-events: none;
+        }
+        
+        .word-card:hover .speak-icon,
+        .word-card.speaking .speak-icon {
+            color: var(--blue-bright);
+        }
+        /* ===== STATUS BAR ===== */
+        
+        .status-bar {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .status-bar span {
+            color: var(--blue-bright);
+        }
+        /* ===== SPEAKING TOAST ===== */
+        
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: linear-gradient(135deg, #001a4d, #003399);
+            border: 1px solid var(--blue-bright);
+            border-radius: 30px;
+            padding: 10px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 0 24px rgba(0, 100, 255, 0.5);
+            z-index: 999;
+            transition: transform 0.35s cubic-bezier(.34, 1.56, .64, 1);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        /* ===== SCROLLBAR ===== */
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: rgba(0, 100, 255, 0.3);
+            border-radius: 3px;
+        }
+        /* ===== MOBILE ===== */
+        
+        @media (max-width: 480px) {
+            .words-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .word-card {
+                padding: 11px 12px;
+            }
+            .word-english {
+                font-size: 14px;
+            }
+            .word-arabic {
+                font-size: 12px;
+            }
+            .word-def {
+                display: none;
+            }
+            .speak-icon {
+                display: none;
+            }
+            .controls {
+                padding: 10px 12px;
+            }
+            .speed-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .words-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="app">
+        <header>
+            <div class="unit-badge">UNIT 9 &nbsp;·&nbsp; ENG\Mohamed mourad</div>
+            <h1>The Universe's <span>Mysteries</span></h1>
+            <p>اضغط على أي كلمة لسماع نطقها · Tap any word to hear it</p>
+        </header>
+
+        <!-- Speed Controls -->
+        <div class="controls">
+            <label>🔊 سرعة النطق:</label>
+            <div class="speed-btns">
+                <button class="speed-btn" data-rate="0.6" onclick="setSpeed(0.6, this)">🐢 بطيء</button>
+                <button class="speed-btn active" data-rate="1.0" onclick="setSpeed(1.0, this)">🚶 متوسط</button>
+                <button class="speed-btn" data-rate="1.4" onclick="setSpeed(1.4, this)">⚡ سريع</button>
+            </div>
+        </div>
+
+        <!-- Section Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('key', this)">📚 Key Vocabulary</button>
+            <button class="tab-btn" onclick="showTab('extra', this)">➕ Extra Vocabulary</button>
+            <button class="tab-btn" onclick="showTab('el3omda', this)">⭐ El3omda Words</button>
+            <button class="tab-btn" onclick="showTab('all', this)">🌐 الكل</button>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="ابحث عن كلمة... Search a word..." oninput="filterWords()" />
+        </div>
+
+        <!-- KEY VOCABULARY -->
+        <div class="section-panel active" id="tab-key">
+            <div class="words-grid" id="grid-key"></div>
+        </div>
+
+        <!-- EXTRA VOCABULARY -->
+        <div class="section-panel" id="tab-extra">
+            <div class="words-grid" id="grid-extra"></div>
+        </div>
+
+        <!-- EL3OMDA WORDS -->
+        <div class="section-panel" id="tab-el3omda">
+            <div class="words-grid" id="grid-el3omda"></div>
+        </div>
+
+        <!-- ALL -->
+        <div class="section-panel" id="tab-all">
+            <div class="words-grid" id="grid-all"></div>
+        </div>
+
+        <div class="status-bar" id="statusBar">
+            جاهز · Ready · <span id="wordCount">0</span> كلمة
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">🔊 <span id="toastWord"></span></div>
+
+    <script>
+        /* ============================================================
+                                           VOCABULARY DATA — أضف كلمات جديدة هنا بسهولة
+                                           ============================================================
+                                           كل كلمة لها:
+                                             word    : الكلمة بالإنجليزية (مطلوب)
+                                             type    : نوع الكلمة (n., v., adj., adv., prep.) (اختياري)
+                                             arabic  : الترجمة العربية (اختياري)
+                                             def     : التعريف بالإنجليزية (اختياري)
+                                           ============================================================ */
+
+        const VOCABULARY = {
+            key: [
+                // ─── أضف كلمات Key Vocabulary هنا ───
+                {
+                    word: "black holes",
+                    type: "n.",
+                    arabic: "الثقوب السوداء",
+                    def: "Areas in space where gravity is so strong that nothing can escape"
+                }, {
+                    word: "mystery",
+                    type: "n.",
+                    arabic: "سر غامض",
+                    def: "Something that is difficult to explain or understand"
+                }, {
+                    word: "escape",
+                    type: "v.",
+                    arabic: "يهرب – هروب",
+                    def: "To get away from a place or situation"
+                }, {
+                    word: "boundary",
+                    type: "n.",
+                    arabic: "حد – حافة",
+                    def: "The edge or limit of an area"
+                }, {
+                    word: "Event horizon",
+                    type: "n.",
+                    arabic: "افق الحدث",
+                    def: "The edge of a black hole where nothing can escape"
+                }, {
+                    word: "invisible",
+                    type: "adj.",
+                    arabic: "غير مرئي – محجوب",
+                    def: "Something that cannot be seen"
+                }, {
+                    word: "opportunity",
+                    type: "n.",
+                    arabic: "فرصة – مناسبة",
+                    def: "A chance to do something"
+                }, {
+                    word: "gateway",
+                    type: "n.",
+                    arabic: "بوابة – مدخل",
+                    def: "Doors leading to new adventures"
+                }, {
+                    word: "dimension",
+                    type: "n.",
+                    arabic: "حجم – بُعد",
+                    def: "A measurement or aspect of something"
+                }, {
+                    word: "curiosity",
+                    type: "n.",
+                    arabic: "فضول – حب استطلاع",
+                    def: "A strong desire to know or learn something"
+                }, {
+                    word: "trapdoor",
+                    type: "n.",
+                    arabic: "باب مسحور",
+                    def: "A secret or hidden door"
+                }, {
+                    word: "horizon",
+                    type: "n.",
+                    arabic: "الأفق",
+                    def: "The line where the earth or sky seem to meet"
+                },
+            ],
+            extra: [
+                // ─── أضف كلمات Extra Vocabulary هنا ───
+                {
+                    word: "imagine",
+                    type: "v.",
+                    arabic: "يتخيل – ظن – اعتقد"
+                }, {
+                    word: "monster",
+                    type: "n.",
+                    arabic: "وحش – مسخ"
+                }, {
+                    word: "dark",
+                    type: "adj.",
+                    arabic: "ظلام – مظلم – غامق"
+                }, {
+                    word: "space",
+                    type: "n.",
+                    arabic: "الفضاء – حيز – فراغ"
+                }, {
+                    word: "swallow",
+                    type: "v.",
+                    arabic: "يبلع – يلتهم"
+                }, {
+                    word: "hidden",
+                    type: "adj.",
+                    arabic: "مخفي – كامن – مستور"
+                }, {
+                    word: "among",
+                    type: "prep.",
+                    arabic: "بين – وسط – فيما بين"
+                }, {
+                    word: "remain",
+                    type: "v.",
+                    arabic: "يظل – يبقى – يمكث"
+                }, {
+                    word: "shaping",
+                    type: "n.",
+                    arabic: "شكل"
+                }, {
+                    word: "galaxies",
+                    type: "n.",
+                    arabic: "مجرات"
+                }, {
+                    word: "differently",
+                    type: "adv.",
+                    arabic: "بطريقة مختلفة"
+                }, {
+                    word: "misconception",
+                    type: "n.",
+                    arabic: "سوء الفهم – فكرة خاطئة – وهم"
+                }, {
+                    word: "gravity",
+                    type: "n.",
+                    arabic: "الجاذبية"
+                }, {
+                    word: "silent",
+                    type: "adj.",
+                    arabic: "صامت – ساكن"
+                }, {
+                    word: "guardian",
+                    type: "n.",
+                    arabic: "وصي – حارس"
+                }, {
+                    word: "secret",
+                    type: "adj.",
+                    arabic: "سر – سري – غامض"
+                }, {
+                    word: "slow",
+                    type: "adj.",
+                    arabic: "بطئ – تناطأ – تباطأ – تسير ببطئ"
+                }, {
+                    word: "edge",
+                    type: "n.",
+                    arabic: "حافة – حافة"
+                }, {
+                    word: "cross",
+                    type: "v.",
+                    arabic: "يغاضب – يعبر"
+                }, {
+                    word: "step",
+                    type: "n.",
+                    arabic: "خطوة – درجة سلم – يدوس على"
+                },
+            ],
+            el3omda: [
+                // ─── أضف كلمات Extra Vocabulary هنا ───
+                {
+                    word: "fear",
+                    type: "n.",
+                    arabic: "خوف – يخاف"
+                }, {
+                    word: "remind",
+                    type: "v.",
+                    arabic: "يذكر – بنبه"
+                }, {
+                    word: "discover",
+                    type: "v.",
+                    arabic: "يكتشف"
+                }, {
+                    word: "moviemakers",
+                    type: "n.",
+                    arabic: "صانعي الأفلام"
+                }, {
+                    word: "symbol",
+                    type: "n.",
+                    arabic: "رمز – مثال"
+                }, {
+                    word: "unknown",
+                    type: "adj.",
+                    arabic: "غير معروف – مجهول"
+                }, {
+                    word: "represent",
+                    type: "v.",
+                    arabic: "يمثل – يستعرض"
+                }, {
+                    word: "danger",
+                    type: "n.",
+                    arabic: "خطر"
+                }, {
+                    word: "lead",
+                    type: "v.",
+                    arabic: "يقود – يؤدي الى – يتصدر"
+                }, {
+                    word: "adventure",
+                    type: "n.",
+                    arabic: "مغامرة – مجازفة"
+                }, {
+                    word: "mission",
+                    type: "n.",
+                    arabic: "مهمة – بعثة – مأمورية"
+                }, {
+                    word: "myth",
+                    type: "n.",
+                    arabic: "أسطورة – خرافة"
+                }, {
+                    word: "portal",
+                    type: "n.",
+                    arabic: "بوابة"
+                }, {
+                    word: "symbolism",
+                    type: "n.",
+                    arabic: "الرمزية (مصطلح شعري)"
+                }, {
+                    word: "viewpoint",
+                    type: "n.",
+                    arabic: "وجهة نظر – مكان المراقبة"
+                }, {
+                    word: "noticing",
+                    type: "n.",
+                    arabic: "ملاحظة"
+                }, {
+                    word: "create",
+                    type: "v.",
+                    arabic: "يخلق – يبدع – يشكل"
+                }, {
+                    word: "personally",
+                    type: "adv.",
+                    arabic: "شخصيا"
+                }, {
+                    word: "measurement",
+                    type: "n.",
+                    arabic: "قياس"
+                }, {
+                    word: "aspect",
+                    type: "n.",
+                    arabic: "جانب – هيئة – مظهر"
+                }, {
+                    word: "desire",
+                    type: "v.",
+                    arabic: "رغبة – مشيئة – يرغب"
+                }, {
+                    word: "mainly",
+                    type: "adv.",
+                    arabic: "بشكل رئيسي – في الأساس – في الغالب"
+                }, {
+                    word: "darkness",
+                    type: "n.",
+                    arabic: "ظلام – عتمة"
+                }, {
+                    word: "telescopes",
+                    type: "n.",
+                    arabic: "تليسكوب"
+                }, {
+                    word: "broadcast",
+                    type: "n.",
+                    arabic: "بث – بيت – اذاعة"
+                }, {
+                    word: "planets",
+                    type: "n.",
+                    arabic: "كواكب"
+                }, {
+                    word: "replace",
+                    type: "v.",
+                    arabic: "استبدل – حل محل"
+                }, {
+                    word: "fascinating",
+                    type: "adj.",
+                    arabic: "ساحر – فاتن"
+                }, {
+                    word: "orbit",
+                    type: "n.",
+                    arabic: "يدور في فلك – مدار"
+                }, {
+                    word: "vacuum cleaners",
+                    type: "n.",
+                    arabic: "مكانس كهربائية"
+                }, {
+                    word: "evidence",
+                    type: "n.",
+                    arabic: "دليل – برهان"
+                }, {
+                    word: "launch",
+                    type: "v.",
+                    arabic: "يطلق – يبدأ – يشن"
+                }, {
+                    word: "risk",
+                    type: "n.",
+                    arabic: "جازف – خاطر – خطر"
+                }, {
+                    word: "inspired",
+                    type: "adj.",
+                    arabic: "موحى – ملهم"
+                }, {
+                    word: "astronomers",
+                    type: "n.",
+                    arabic: "علماء الفلك"
+                }, {
+                    word: "postpone",
+                    type: "v.",
+                    arabic: "يؤجل – بؤخر"
+                }, {
+                    word: "specialize",
+                    type: "v.",
+                    arabic: "تخصص في"
+                }, {
+                    word: "Universe",
+                    type: "n.",
+                    arabic: "الكون"
+                }, {
+                    word: "phenomena",
+                    type: "n.",
+                    arabic: "ظواهر"
+                }, {
+                    word: "journey",
+                    type: "n.",
+                    arabic: "رحلة – مسيرة"
+                },
+            ]
+        };
+
+        /* ============================================================
+           STATE
+           ============================================================ */
+        let currentRate = 1.0;
+        let currentSection = 'key';
+        let currentSpeakCard = null;
+        let toastTimer = null;
+
+        /* ============================================================
+           SPEECH
+           ============================================================ */
+        function speak(word, cardEl) {
+            if (!window.speechSynthesis) {
+                showToast("⚠️ المتصفح لا يدعم النطق");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(word);
+            utter.lang = 'en-US';
+            utter.rate = currentRate;
+            utter.pitch = 1.0;
+
+            // Highlight card
+            if (currentSpeakCard) currentSpeakCard.classList.remove('speaking');
+            currentSpeakCard = cardEl;
+            cardEl.classList.add('speaking');
+            showToast(word);
+
+            utter.onend = () => {
+                cardEl.classList.remove('speaking');
+                currentSpeakCard = null;
+            };
+            utter.onerror = () => {
+                cardEl.classList.remove('speaking');
+                currentSpeakCard = null;
+            };
+            window.speechSynthesis.speak(utter);
+        }
+
+        /* ============================================================
+           SPEED
+           ============================================================ */
+        function setSpeed(rate, btn) {
+            currentRate = rate;
+            document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        /* ============================================================
+           BUILD CARDS
+           ============================================================ */
+        function buildCard(item) {
+            const card = document.createElement('div');
+            card.className = 'word-card';
+            card.setAttribute('data-word', item.word.toLowerCase());
+            card.innerHTML = `
+    <div class="word-english">
+      <span>${item.word}</span>
+      ${item.type ? `<span class="word-type">${item.type}</span>` : ''}
+    </div>
+    ${item.arabic ? `<div class="word-arabic">${item.arabic}</div>` : ''}
+    ${item.def ? `<div class="word-def">${item.def}</div>` : ''}
+    <span class="speak-icon">🔊</span>
+  `;
+  card.addEventListener('click', () => speak(item.word, card));
+  return card;
+}
+
+function renderAll() {
+  const allWords = [...VOCABULARY.key, ...VOCABULARY.extra, ...VOCABULARY.el3omda];
+  const grids = {
+    key:     document.getElementById('grid-key'),
+    extra:   document.getElementById('grid-extra'),
+    el3omda: document.getElementById('grid-el3omda'),
+    all:     document.getElementById('grid-all'),
+  };
+  ['key','extra','el3omda'].forEach(section => {
+    VOCABULARY[section].forEach(item => {
+      grids[section].appendChild(buildCard(item));
+      grids.all.appendChild(buildCard(item));  // clone for "all" tab
+    });
+  });
+  document.getElementById('wordCount').textContent = allWords.length;
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+function showTab(section, btn) {
+  currentSection = section;
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + section).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('searchInput').value = '';
+  filterWords();
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+function filterWords() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  // Search across all sections always
+  ['key','extra','el3omda','all'].forEach(section => {
+    const grid = document.getElementById('grid-' + section);
+    grid.querySelectorAll('.word-card').forEach(card => {
+      const word = card.getAttribute('data-word') || '';
+      const text = card.textContent.toLowerCase();
+      card.style.display = (!q || text.includes(q)) ? '' : 'none';
+    });
+  });
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(word) {
+  clearTimeout(toastTimer);
+  const toast = document.getElementById('toast');
+  document.getElementById('toastWord').textContent = word;
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+/* ============================================================
+   MATRIX RAIN (Blue)
+   ============================================================ */
+(function initMatrix() {
+  const canvas = document.getElementById('matrixCanvas');
+  const ctx = canvas.getContext('2d');
+  let cols, drops;
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    cols  = Math.floor(canvas.width / 18);
+    drops = Array(cols).fill(1);
+  }
+
+  const chars = 'アイウエオカキクケコサシスセソ01アBCDEFGHIJKLMN∑Ω∂∆∇⟨⟩∞⊕⊗☰';
+
+  function draw() {
+    ctx.fillStyle = 'rgba(0, 5, 20, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.font = '14px Share Tech Mono, monospace';
+    for (let i = 0; i < drops.length; i++) {
+      const char = chars[Math.floor(Math.random() * chars.length)];
+      const brightness = Math.random();
+      if (brightness > 0.92) {
+        ctx.fillStyle = '#ffffff';
+      } else if (brightness > 0.7) {
+        ctx.fillStyle = '#00aaff';
+      } else {
+        ctx.fillStyle = '#0055cc';
+      }
+      ctx.fillText(char, i * 18, drops[i] * 18);
+      if (drops[i] * 18 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  setInterval(draw, 45);
+})();
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('load', () => {
+  renderAll();
+});
+    </script>
+</body>
+
+</html>
